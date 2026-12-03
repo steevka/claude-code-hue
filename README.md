@@ -2,6 +2,8 @@
 
 Turn your Philips Hue lamps into a status indicator for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) sessions. Lamps breathe when Claude is working, return to whatever color you had them on when it's done, switch off when the session ends.
 
+Dormant since 2026-05-07 (works as built; its hooks are not in the deflab Claude Code settings). Agent notes: `AGENTS.md`.
+
 Inspired by [bobek-balinek/claude-lamp](https://github.com/bobek-balinek/claude-lamp), which does the same thing for Moonside lamps over BLE. This is the HTTP/Hue Bridge variant — pure bash, no Python or BLE dependencies.
 
 ## What it does
@@ -176,7 +178,7 @@ Runtime state lives in `/tmp/claude_hue/` — one file per active Claude Code se
 - Last resort if something genuinely goes sideways: `bash reset.sh` (kills daemon, wipes runtime state).
 
 **Pulsing constantly when no prompt is waiting.**
-- You probably wired the `Notification` hook. Remove it (see "Enable the needs input pulse" above for context — Claude Code fires `Notification` on idle timeout, not just permission prompts).
+- Your `Notification` hook probably lacks the matchers. Claude Code fires `Notification` on idle timeout too; re-run `bash install-hooks.sh` so `idle_prompt` routes to idle and only `permission_prompt|elicitation_dialog` routes to needs_input (see "Hook coverage").
 
 **Multiple sessions fighting each other.**
 - That shouldn't happen — the hook aggregates across sessions by priority. If it does, check `ls /tmp/claude_hue/` and remove any orphaned state files.
